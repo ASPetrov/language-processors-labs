@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Самопроверка — Лабораторно 12</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 12</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a href="symbols.html">Символи и типове</a>
+                <a href="scopes.html">Области на видимост</a>
+                <a href="tasks.html">Задачи</a>
+                <a class="active" href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 12</span>
+                <h1>Самопроверка</h1>
+                <p class="lead">Разчети поведението на класовете, без да изпълняваш кода в браузъра.</p>
+                <div class="quiz" data-answer="1">
+                    <p class="question">Какво описва <code>params</code> във <code>FunctionSymbol</code>?</p>
+                    <label><input name="q1" type="radio" value="0"/><span>Текущите стойности на аргументите</span></label>
+                    <label><input name="q1" type="radio" value="1"/><span>Типовете на параметрите в техния ред</span></label>
+                    <label><input name="q1" type="radio" value="2"/><span>Всички локални променливи</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Списъкът съдържа Type обекти за параметрите. Типът на резултата е наследеното поле type.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="0">
+                    <p class="question">Защо <code>GlobalScope</code> добавя символи за примитивните типове?</p>
+                    <label><input name="q2" type="radio" value="0"/><span>За да могат имената на типовете да се намират чрез търсене в областите</span></label>
+                    <label><input name="q2" type="radio" value="1"/><span>За да пази стойностите на всички променливи</span></label>
+                    <label><input name="q2" type="radio" value="2"/><span>За да изпълнява аритметичните операции</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Търсенето от вътрешните области достига глобалната таблица, където са въведени имената на типовете.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="2">
+                    <p class="question">Вътрешна и външна таблица съдържат име <code>limit</code>. Какво връща търсенето от вътрешната област?</p>
+                    <label><input name="q3" type="radio" value="0"/><span>Външния запис</span></label>
+                    <label><input name="q3" type="radio" value="1"/><span>Винаги null</span></label>
+                    <label><input name="q3" type="radio" value="2"/><span>Вътрешния запис</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>findSymbol първо проверява текущата таблица и връща намерения запис, без да продължава към родителя.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="1">
+                    <p class="question">Какво прави <code>findSymbol</code>, когато името липсва във всички достъпни таблици?</p>
+                    <label><input name="q4" type="radio" value="0"/><span>Създава нов символ</span></label>
+                    <label><input name="q4" type="radio" value="1"/><span>Връща null</span></label>
+                    <label><input name="q4" type="radio" value="2"/><span>Хвърля изключение за повторна декларация</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Изключението за повторна декларация е в addSymbol. Неуспешното търсене завършва с null.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="2">
+                    <p class="question">Кога <code>StatementScope</code> споделя таблица с родителя?</p>
+                    <label><input name="q5" type="radio" value="0"/><span>Винаги</span></label>
+                    <label><input name="q5" type="radio" value="1"/><span>Когато родителят е GlobalScope</span></label>
+                    <label><input name="q5" type="radio" value="2"/><span>Когато прекият родител е FunctionScope</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Конструкторът проверява instanceof FunctionScope и присвоява референцията към неговата symbolTable.</p>
+                    </details>
+                </div>
+                <div class="pager">
+                    <a class="btn secondary" href="tasks.html">← Назад</a>
+                    <span></span>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+    </body>
+</html>

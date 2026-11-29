@@ -1,0 +1,6 @@
+/* Keep SVG labels readable; narrow screens scroll inside the figure. */
+.lab-diagram img {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+}

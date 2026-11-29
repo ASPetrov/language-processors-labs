@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Символи и типове — Лабораторно 12</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+        <link href="diagrams.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 12</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a class="active" href="symbols.html">Символи и типове</a>
+                <a href="scopes.html">Области на видимост</a>
+                <a href="tasks.html">Задачи</a>
+                <a href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 12</span>
+                <h1>Символи и типове</h1>
+                <p class="lead">Данните за декларацията са отделени от представянето на типа.</p>
+                <h2>Йерархия на класовете и интерфейсите</h2>
+                <figure>
+                    <div aria-label="Йерархия на класовете и интерфейсите" class="tablewrap lab-diagram" role="region" tabindex="0">
+                        <img alt="UML: трите класа за символи наследяват Symbol; PrimitiveTypeSymbol и ArrayType реализират Type." height="560" src="images/symbols.svg" width="800"/>
+                    </div>
+                    <figcaption>Стрелките сочат към базовия клас или интерфейса. Показани са основните връзки и избрани полета. На тесен екран схемата се превърта хоризонтално.</figcaption>
+                </figure>
+                <h2>Какво пази символът?</h2>
+                <p>Абстрактният клас <code>Symbol</code> съдържа име <code>name</code> и тип <code>type</code>, достъпни чрез <code>getName()</code> и <code>getType()</code>.</p>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Клас</th>
+                                <th scope="col">Наследяване</th>
+                                <th scope="col">Допълнителни данни</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>VariableSymbol</code></td>
+                                <td><code>extends Symbol</code></td>
+                                <td>Няма нови полета; конструкторът предава името и типа на <code>Symbol</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>FunctionSymbol</code></td>
+                                <td><code>extends Symbol</code></td>
+                                <td><code>params: List&lt;Type&gt;</code> — типовете на параметрите по ред. Наследеният <code>type</code> е типът на резултата.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>При липса на параметри <code>FunctionSymbol</code> създава празен списък, вместо да пази <code>null</code>.</p>
+                <h2>Какво е тип?</h2>
+                <pre><code>public interface Type {
+    public String getName();
+}</code></pre>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Реализация</th>
+                                <th scope="col">Предназначение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>PrimitiveTypeSymbol extends Symbol implements Type</code></td>
+                                <td>Едновременно символ и тип. Конструкторът извиква <code>super(name, null)</code>; <code>getName()</code> се наследява от <code>Symbol</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>ArrayType implements Type</code></td>
+                                <td>Пази <code>Type type</code> за елементите. <code>getType()</code> връща този тип; <code>getName()</code> връща <code>type.getName()</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">В тази реализация името, върнато от <code>ArrayType.getName()</code>, е името на типа на елементите. Само този низ не отличава масив от примитивен тип.</p>
+                <div class="pager">
+                    <a class="btn secondary" href="index.html">← Назад</a>
+                    <a class="btn" href="scopes.html">Напред →</a>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+    </body>
+</html>
