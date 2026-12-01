@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Семантични проверки — Лабораторно 13</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 13</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a href="types.html">Правила за типовете</a>
+                <a class="active" href="checks.html">Семантични проверки</a>
+                <a href="tasks.html">Задачи</a>
+                <a href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 13</span>
+                <h1>Семантични проверки</h1>
+                <p class="lead">Проверка на операндите и определяне на типа на резултата.</p>
+                <p>Методите са в <code>semantics/SemanticAnalyzer.java</code>. <code>ExpressionType</code> описва типовете на изразите; <code>ordinal()</code> дава числовия код на типа.</p>
+                <h2>Присвояване</h2>
+                <pre><code>public void visit(AssignmentNode node) {
+    node.getChildNodes().forEach(n -&gt; n.accept(this));
+    VariableNode variable = node.getVariable();
+    AssignableNode assignable = node.getAssignable();
+    if (!variable.equals(assignable)) {
+        throw new SemanticException("Type mismatch!", assignable.getToken());
+    }
+}</code></pre>
+                <p>След анализа на изразите типовете са известни. Реализацията на <code>equals</code> в учебния компилатор проверява съвместимостта; при несъответствие се хвърля <code>SemanticException</code>.</p>
+                <h2>Условие на while</h2>
+                <pre><code>public void visit(WhileStatementNode node) {
+    ExpressionNode expression = node.getExpression();
+    expression.accept(this);
+    if (expression.getType() != ExpressionType.BOOLEAN.ordinal()) {
+        throw new SemanticException(
+            "Expression must be of boolean type!", expression.getToken());
+    }
+    node.getBlock().accept(this);
+}</code></pre>
+                <p>Първо се анализира условието. Само при тип <code>boolean</code> анализът продължава към тялото.</p>
+                <h2>Унарни и бинарни операции</h2>
+                <p>Помощните методи <code>handleUnaryOperators</code> и <code>handleBinaryOperators</code> проверяват типовете на операндите. След успешната проверка <code>setType</code> записва типа на резултата.</p>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Възел</th>
+                                <th scope="col">Проверка</th>
+                                <th scope="col">Тип на резултата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>MinusNode</code></td>
+                                <td>Един операнд: <code>INT</code></td>
+                                <td><code>INT</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>AndNode</code></td>
+                                <td>Два операнда: <code>BOOLEAN</code></td>
+                                <td><code>BOOLEAN</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h2>Помощният метод за унарна операция</h2>
+                <pre><code>public static void handleUnaryOperators(UnaryOperator node, int validOperandType) {
+    ExpressionNode operand = node.getOperand();
+    if (operand.getType() != validOperandType) {
+        throw new SemanticException("Operand of operator '" + node.getToken().getText() +
+            "' must be of type" + ExpressionType.getName(validOperandType) + "!", node.getToken());
+    }
+}</code></pre>
+                <p><code>node</code> е унарната операция; <code>validOperandType</code> е допустимият числов код на типа. Ако типът на операнда е различен, методът хвърля <code>SemanticException</code> с токена на оператора. Методът проверява операнда, но не задава типа на резултата.</p>
+                <details>
+                    <summary>Демонстрация: логическо отрицание</summary>
+                    <pre><code>public void visit(NotNode node) {
+    node.getOperand().accept(this);
+    SemanticUtils.handleUnaryOperators(node, ExpressionType.BOOLEAN.ordinal());
+    node.setType(ExpressionType.BOOLEAN.ordinal());
+}</code></pre>
+                </details>
+                <details>
+                    <summary>Демонстрация: събиране</summary>
+                    <pre><code>public void visit(AdditionNode node) {
+    node.getChildNodes().forEach(n -&gt; n.accept(this));
+    SemanticUtils.handleBinaryOperators(node, ExpressionType.INT.ordinal());
+    node.setType(ExpressionType.INT.ordinal());
+}</code></pre>
+                </details>
+                <p>Извикването на помощния метод проверява операндите. Отделното извикване на <code>setType()</code> задава типа на целия израз; двете действия не са взаимозаменяеми.</p>
+                <div class="pager">
+                    <a class="btn secondary" href="types.html">← Назад</a>
+                    <a class="btn" href="tasks.html">Напред →</a>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+    </body>
+</html>
