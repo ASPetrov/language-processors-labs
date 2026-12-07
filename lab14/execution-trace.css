@@ -66,6 +66,9 @@
 .trace-pc {
     font-weight: 700;
 }
+.trace-mobile-pc {
+    display: none;
+}
 .trace-transition, .trace-changes, .trace-frame-change {
     font-size: 12px;
 }
@@ -178,10 +181,8 @@
     .trace-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-    .trace-instructions {
-        position: sticky;
-        top: 0;
-        z-index: 1;
+    .trace-mobile-pc {
+        display: block;
     }
     .trace-list {
         max-height: 155px;

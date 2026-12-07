@@ -891,7 +891,9 @@ document.querySelectorAll("[data-trace]").forEach((demo) => {
                 list.scrollTop = Math.max(0, top - list.clientHeight / 2);
             }
         }
-        demo.querySelector(".trace-pc").textContent = `PC = ${state.pc}${state.halted ? " · край на кода" : " · следващ адрес"}`;
+        demo.querySelectorAll(".trace-pc").forEach((counter) => {
+            counter.textContent = `PC = ${state.pc}${state.halted ? " · край на кода" : " · следващ адрес"}`;
+        });
         demo.querySelector(".trace-transition").textContent = previous
             ? `Изпълнена: ${executed}. PC: ${previous.pc} → ${state.pc}${state.halted ? " (HALT)" : ""}.`
             : "Още няма изпълнена инструкция.";
