@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Генерирани инструкции — Лабораторно 14</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+        <link href="execution-trace.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 14</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a href="machine.html">Виртуална машина</a>
+                <a href="frames.html">Стеков кадър</a>
+                <a class="active" href="examples.html">Генерирани инструкции</a>
+                <a href="tasks.html">Задачи</a>
+                <a href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 14</span>
+                <h1>Генерирани инструкции</h1>
+                <p class="lead">Два кратки примера от учебния компилатор.</p>
+                <p>Генераторът получава семантично коректната програма и символните таблици. Реализиран е в <code>code_gen/CodeGenerator.java</code>.</p>
+                <section class="example">
+                    <h3>1. Извеждане на низ</h3>
+                    <pre><code>program {
+    main() -&gt; void {
+        print("Hello!");
+    }
+}</code></pre>
+                    <p>Създава се масив от шест символа. <code>CASTOREALL</code> прехвърля кодовете им от стека в масива; <code>PRINT</code> го извежда.</p>
+                    <details>
+                        <summary>Генерирани инструкции</summary>
+                        <pre><code>0: GOTO 2
+2: ICONST 6
+4: NEWARRAY 1
+6: ICONST 72
+8: ICONST 101
+10: ICONST 108
+12: ICONST 108
+14: ICONST 111
+16: ICONST 33
+18: ICONST 6
+20: CASTOREALL
+21: ICONST 3
+23: ICONST 1
+25: PRINT
+26: HALT</code></pre>
+                    </details>
+                    <p>При адрес <code>18</code>, <code>ICONST 6</code> задава броя символи за запис, а не седми символ. Преди <code>PRINT</code> се подават кодът на типа <code>3</code> (символен масив) и броят аргументи <code>1</code>.</p>
+                    <section aria-label="Проследяване: Извеждане на Hello!" class="trace-demo" data-trace="hello">
+                        <h4>Опитай сам: стъпка по стъпка</h4>
+                        <p class="trace-legend">Зелено: следваща инструкция. Син контур: току-що изпълнена. Състоянието е след избраната стъпка; стъпка 0 е преди изпълнението.</p>
+                        <div class="trace-grid">
+                            <div class="trace-panel trace-instructions">
+                                <h4>Генерирани инструкции</h4>
+                                <ol aria-label="Пълен листинг" class="trace-list" tabindex="0"></ol>
+                            </div>
+                            <div class="trace-panel">
+                                <h4>Операнден стек</h4>
+                                <p class="trace-pc"></p>
+                                <p class="trace-transition"></p>
+                                <p class="trace-stack-top">↑ Връх</p>
+                                <ol aria-label="Стойности от върха към базата" class="trace-stack"></ol>
+                                <p class="trace-stack-base">База</p>
+                                <div class="trace-changes"></div>
+                            </div>
+                            <div class="trace-panel">
+                                <h4>Стек от кадри</h4>
+                                <div class="trace-frames"></div>
+                                <p class="trace-frame-change"></p>
+                                <div class="trace-heap"></div>
+                                <h4>Стандартен изход</h4>
+                                <pre aria-label="Натрупан стандартен изход" class="trace-output"><code></code></pre>
+                            </div>
+                        </div>
+                        <p aria-atomic="true" aria-live="polite" class="trace-explanation"></p>
+                        <div class="actions trace-controls">
+                            <button class="btn secondary" data-action="reset" type="button">Начало</button>
+                            <button class="btn secondary" data-action="previous" type="button">← Предходна</button>
+                            <button class="btn" data-action="next" type="button">Следваща →</button>
+                            <button aria-pressed="false" class="btn" data-action="play" type="button">▶ Пусни</button>
+                        </div>
+                        <label class="trace-slider">Стъпка <input aria-label="Стъпка от проследяването: Извеждане на Hello!" max="15" min="0" step="1" type="range" value="0"/><output>0 / 15</output></label>
+                        <noscript>
+                            <p>За проследяването е необходим JavaScript. Програмата и оригиналният листинг са достъпни по-горе.</p>
+                        </noscript>
+                    </section>
+                </section>
+                <section class="example">
+                    <h3>2. Сума чрез функция</h3>
+                    <pre><code>program {
+    sum(int a, int b) -&gt; int {
+        return a + b;
+    }
+    main() -&gt; void {
+        print(@sum(10, 5));
+    }
+}</code></pre>
+                    <details>
+                        <summary>Генерирани инструкции</summary>
+                        <pre><code>0: GOTO 8
+2: ILOAD 0
+4: ILOAD 1
+6: IADD
+7: IRETURN
+8: GOTO 10
+10: ICONST 10
+12: ICONST 5
+14: ICONST 2
+16: CALL 2
+18: ICONST 0
+20: ICONST 1
+22: PRINT
+23: HALT</code></pre>
+                    </details>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Инструкции</th>
+                                    <th scope="col">Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ICONST 10; ICONST 5</code></td>
+                                    <td>Поставят стойностите на актуалните параметри в стека.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ICONST 2; CALL 2</code></td>
+                                    <td>Поставя се броят аргументи — 2; операндът на CALL е адресът на sum — 2.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ILOAD 0; ILOAD 1; IADD</code></td>
+                                    <td>Зареждат се стойностите на формалните параметри и се събират.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>IRETURN</code></td>
+                                    <td>Резултатът 15 се връща към извикващия контекст.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ICONST 0; ICONST 1; PRINT</code></td>
+                                    <td>Тип int — код 0; един аргумент за извеждане.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="note">Изпълнението започва с <code>GOTO 8</code> и <code>GOTO 10</code>, които пропускат тялото на <code>sum</code>. То се изпълнява при <code>CALL 2</code>. Връщането е чрез <code>IRETURN</code>, а не чрез <code>GOTO</code>.</p>
+                    <section aria-label="Проследяване: Извикване на sum" class="trace-demo" data-trace="sum">
+                        <h4>Опитай сам: стъпка по стъпка</h4>
+                        <p class="trace-legend">Зелено: следваща инструкция. Син контур: току-що изпълнена. Състоянието е след избраната стъпка; стъпка 0 е преди изпълнението.</p>
+                        <div class="trace-grid">
+                            <div class="trace-panel trace-instructions">
+                                <h4>Генерирани инструкции</h4>
+                                <ol aria-label="Пълен листинг" class="trace-list" tabindex="0"></ol>
+                            </div>
+                            <div class="trace-panel">
+                                <h4>Операнден стек</h4>
+                                <p class="trace-pc"></p>
+                                <p class="trace-transition"></p>
+                                <p class="trace-stack-top">↑ Връх</p>
+                                <ol aria-label="Стойности от върха към базата" class="trace-stack"></ol>
+                                <p class="trace-stack-base">База</p>
+                                <div class="trace-changes"></div>
+                            </div>
+                            <div class="trace-panel">
+                                <h4>Стек от кадри</h4>
+                                <div class="trace-frames"></div>
+                                <p class="trace-frame-change"></p>
+                                <div class="trace-heap"></div>
+                                <h4>Стандартен изход</h4>
+                                <pre aria-label="Натрупан стандартен изход" class="trace-output"><code></code></pre>
+                            </div>
+                        </div>
+                        <p aria-atomic="true" aria-live="polite" class="trace-explanation"></p>
+                        <div class="actions trace-controls">
+                            <button class="btn secondary" data-action="reset" type="button">Начало</button>
+                            <button class="btn secondary" data-action="previous" type="button">← Предходна</button>
+                            <button class="btn" data-action="next" type="button">Следваща →</button>
+                            <button aria-pressed="false" class="btn" data-action="play" type="button">▶ Пусни</button>
+                        </div>
+                        <label class="trace-slider">Стъпка <input aria-label="Стъпка от проследяването: Извикване на sum" max="14" min="0" step="1" type="range" value="0"/><output>0 / 14</output></label>
+                        <noscript>
+                            <p>За проследяването е необходим JavaScript. Програмата и оригиналният листинг са достъпни по-горе.</p>
+                        </noscript>
+                    </section>
+                </section>
+                <div class="pager">
+                    <a class="btn secondary" href="frames.html">← Назад</a>
+                    <a class="btn" href="tasks.html">Напред →</a>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+        <script src="execution-trace.js"></script>
+    </body>
+</html>

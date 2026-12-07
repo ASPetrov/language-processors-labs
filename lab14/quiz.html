@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Самопроверка — Лабораторно 14</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 14</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a href="machine.html">Виртуална машина</a>
+                <a href="frames.html">Стеков кадър</a>
+                <a href="examples.html">Генерирани инструкции</a>
+                <a href="tasks.html">Задачи</a>
+                <a class="active" href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 14</span>
+                <h1>Самопроверка</h1>
+                <p class="lead">Разчети машината, кадъра и инструкциите.</p>
+                <div class="quiz" data-answer="1">
+                    <p class="question">Какво съдържа операндният стек?</p>
+                    <label><input name="q1" type="radio" value="0"/><span>Само декларации на функции</span></label>
+                    <label><input name="q1" type="radio" value="1"/><span>Стойности, използвани от инструкциите</span></label>
+                    <label><input name="q1" type="radio" value="2"/><span>Само генерирания код</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Инструкциите зареждат и използват стойности от стека. Кодът е в отделен масив.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="0">
+                    <p class="question">След <code>6: IADD</code> кой е следващият адрес?</p>
+                    <label><input name="q2" type="radio" value="0"/><span>7</span></label>
+                    <label><input name="q2" type="radio" value="1"/><span>8</span></label>
+                    <label><input name="q2" type="radio" value="2"/><span>12</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>IADD няма операнд и заема една клетка в масива с код.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="2">
+                    <p class="question">В <code>ICONST 2; CALL 2</code> какво означава първата двойка?</p>
+                    <label><input name="q3" type="radio" value="0"/><span>Адрес за връщане</span></label>
+                    <label><input name="q3" type="radio" value="1"/><span>Адресът на функцията</span></label>
+                    <label><input name="q3" type="radio" value="2"/><span>Броят на аргументите</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>ICONST поставя броя аргументи. Операндът на CALL задава адреса на функцията.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="1">
+                    <p class="question">Какво става при рекурсивно извикване?</p>
+                    <label><input name="q4" type="radio" value="0"/><span>Използва се един общ кадър за всички извиквания</span></label>
+                    <label><input name="q4" type="radio" value="1"/><span>Създава се нов кадър за конкретното извикване</span></label>
+                    <label><input name="q4" type="radio" value="2"/><span>Глобалните променливи се изтриват</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Всяко активно извикване пази собствен контекст и адрес за връщане.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="0">
+                    <p class="question">Какво прави <code>ILOAD 0</code> в примера със sum?</p>
+                    <label><input name="q5" type="radio" value="0"/><span>Зарежда стойността от локална позиция 0</span></label>
+                    <label><input name="q5" type="radio" value="1"/><span>Поставя константата 0</span></label>
+                    <label><input name="q5" type="radio" value="2"/><span>Прехвърля управлението към адрес 0</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Позиция 0 съдържа първия параметър. ICONST 0 би поставила константа.</p>
+                    </details>
+                </div>
+                <div class="quiz" data-answer="2">
+                    <p class="question">Къде се съхранява динамично създаден масив?</p>
+                    <label><input name="q6" type="radio" value="0"/><span>В масива с инструкции</span></label>
+                    <label><input name="q6" type="radio" value="1"/><span>Само в програмния брояч</span></label>
+                    <label><input name="q6" type="radio" value="2"/><span>В heap</span></label>
+                    <button class="check" type="button">Провери</button>
+                    <div aria-live="polite" class="feedback"></div>
+                    <details>
+                        <summary>Обяснение</summary>
+                        <p>Heap е паметта за динамично създадените масиви.</p>
+                    </details>
+                </div>
+                <h2>Контролни въпроси</h2>
+                <section class="example">
+                    <h3>1. Какви са предимствата и недостатъците при използване на виртуална машина?</h3>
+                    <button aria-controls="control-answer-1" aria-expanded="false" data-answer-target="control-answer-1" type="button">Покажи отговора</button>
+                    <div class="answer" id="control-answer-1">
+                        <p>Виртуалната машина има собствен набор инструкции и е независима от входния програмен език. Компилаторът генерира код за нея, а интерпретаторът го изпълнява.</p>
+                        <p><strong>Допълнително обяснение:</strong> това позволява различни входни езици да използват обща машина. Преносимостта към друга платформа изисква съответна реализация на интерпретатора. Недостатъци са допълнителният разход за интерпретация и необходимостта от среда за изпълнение.</p>
+                    </div>
+                </section>
+                <section class="example">
+                    <h3>2. Опишете структурата на виртуалната машина, използвана от учебния компилатор.</h3>
+                    <button aria-controls="control-answer-2" aria-expanded="false" data-answer-target="control-answer-2" type="button">Покажи отговора</button>
+                    <div class="answer" id="control-answer-2">
+                        <p>Машината включва програмен брояч, стек и динамична памет (heap). Инструкциите и операндите са представени с целочислени кодове.</p>
+                        <ul>
+                            <li><strong>Масив от инструкции:</strong> съдържа генерирания код.</li>
+                            <li><strong>Операнден стек:</strong> пази стойностите за изпълнение на инструкциите.</li>
+                            <li><strong>Стек от кадри:</strong> пази контекста на активните извиквания — адреси за връщане и локални променливи.</li>
+                            <li><strong>Масив за глобални променливи:</strong> съхранява глобалните стойности.</li>
+                            <li><strong>Heap:</strong> съхранява динамично създадени масиви и е организиран като масив от масиви.</li>
+                        </ul>
+                        <p>Програмният брояч определя следващата инструкция за изпълнение.</p>
+                    </div>
+                </section>
+                <section class="example">
+                    <h3>3. Обяснете предназначението и структурата на стековия кадър.</h3>
+                    <button aria-controls="control-answer-3" aria-expanded="false" data-answer-target="control-answer-3" type="button">Покажи отговора</button>
+                    <div class="answer" id="control-answer-3">
+                        <p>Стековият кадър пази данните и връзките за конкретно извикване на функция. Създава се при извикването и се премахва при връщането.</p>
+                        <p>В концептуалния модел базовият указател <code>BP</code> сочи началото на кадъра. Следват:</p>
+                        <ul>
+                            <li><code>dynamic</code> — връзка към кадъра на извикващата функция;</li>
+                            <li><code>static</code> — връзка към лексикално обхващащата функция;</li>
+                            <li><code>link</code> — адрес за връщане след изпълнението;</li>
+                            <li>памет за локалните променливи.</li>
+                        </ul>
+                        <p>Адресирането в кадъра е относително спрямо <code>BP</code>. При завършване управлението се връща на адреса, записан в <code>link</code>. Моделът не задава точната физическа организация на конкретния интерпретатор.</p>
+                    </div>
+                </section>
+                <div class="pager">
+                    <a class="btn secondary" href="tasks.html">← Назад</a>
+                    <span></span>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+    </body>
+</html>

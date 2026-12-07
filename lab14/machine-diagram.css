@@ -1,0 +1,35 @@
+/* Scoped diagram presentation; lesson layout remains shared. */
+.vm-diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    font: 15px Arial, Helvetica, sans-serif;
+    color: var(--text);
+    fill: currentColor;
+}
+.vm-diagram .vm-outline {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.35;
+    stroke-dasharray: 6 4;
+}
+.vm-diagram .vm-panel {
+    fill: var(--light);
+    stroke: currentColor;
+    stroke-opacity: 0.35;
+}
+.vm-diagram .vm-heading {
+    font-size: 17px;
+    font-weight: 700;
+}
+.vm-diagram .vm-code {
+    font-family: Menlo, Consolas, Monaco, monospace;
+}
+.vm-diagram .vm-current {
+    fill: var(--blue);
+    stroke: var(--green);
+}
+.vm-diagram .vm-active-text {
+    font-weight: 700;
+}

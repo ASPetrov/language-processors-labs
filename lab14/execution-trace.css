@@ -1,0 +1,189 @@
+/* Fixed-example traces, using the common laboratory palette and controls. */
+.trace-demo {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid var(--green);
+}
+.trace-demo h4 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+.trace-legend {
+    font-size: 14px;
+}
+.trace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 12px;
+}
+.trace-panel {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #aab2b5;
+    border-radius: 5px;
+    background: var(--light);
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+.trace-list {
+    position: relative;
+    max-height: 350px;
+    margin: 0;
+    padding: 4px;
+    overflow: auto;
+    list-style: none;
+}
+.trace-list li {
+    margin: 0 0 5px;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 3px;
+}
+.trace-list code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    font-size: 13px;
+    color: inherit;
+    white-space: nowrap;
+}
+.trace-list .is-next {
+    background: var(--green);
+    color: white;
+}
+.trace-list .is-executed {
+    border-color: #1976b9;
+}
+.trace-mark {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+}
+.trace-mark:empty {
+    display: none;
+}
+.trace-pc {
+    font-weight: 700;
+}
+.trace-transition, .trace-changes, .trace-frame-change {
+    font-size: 12px;
+}
+.trace-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 300px;
+    overflow: auto;
+    padding: 4px;
+    margin: 0;
+    list-style: none;
+}
+.trace-value {
+    padding: 6px;
+    border: 1px solid #aab2b5;
+    border-radius: 3px;
+    font-family: Menlo, Consolas, Monaco, monospace;
+}
+.trace-value small, .trace-frame small {
+    display: block;
+    font: 11px/1.5 Arial, Helvetica, sans-serif;
+}
+.trace-value.is-added {
+    background: var(--blue);
+    border-color: var(--green);
+}
+.trace-stack-top, .trace-stack-base {
+    margin: 4px 0;
+    font-size: 12px;
+    text-align: center;
+}
+.trace-stack-base {
+    margin-bottom: 12px;
+    border-top: 2px solid #607d8b;
+}
+.trace-removed {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 2px 5px;
+    border: 1px dashed #a12c21;
+    border-radius: 3px;
+}
+.trace-empty {
+    padding: 12px 0;
+    text-align: center;
+}
+.trace-frame {
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 1px solid #aab2b5;
+    border-radius: 3px;
+}
+.trace-frame.is-current {
+    border: 2px solid var(--green);
+    background: var(--blue);
+}
+.trace-frame p, .trace-heap p {
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+.trace-heap {
+    margin: 12px 0;
+    font-size: 13px;
+}
+.trace-heap:empty, .trace-frame-change:empty {
+    display: none;
+}
+.trace-output {
+    min-height: 52px;
+    margin: 0;
+    padding: 8px;
+    white-space: pre-wrap;
+}
+.trace-output:not(.has-output)::before {
+    content: "Няма изход";
+    opacity: 0.7;
+    font: 12px Arial, Helvetica, sans-serif;
+}
+.trace-explanation {
+    min-height: 64px;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--blue);
+    border-left: 4px solid var(--green);
+    border-radius: 4px;
+}
+.trace-controls {
+    gap: 8px;
+}
+.trace-controls button {
+    font-size: 14px;
+}
+.trace-slider {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.trace-slider input {
+    flex: 1;
+    min-width: 100px;
+    accent-color: var(--green);
+}
+.trace-slider output {
+    min-width: 55px;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 650px) {
+    .trace-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .trace-instructions {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+    .trace-list {
+        max-height: 155px;
+    }
+}

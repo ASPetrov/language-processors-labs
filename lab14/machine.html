@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Виртуална машина — Лабораторно 14</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+        <link href="machine-diagram.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Лабораторно упражнение 14</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a href="index.html">Начало</a>
+                <a class="active" href="machine.html">Виртуална машина</a>
+                <a href="frames.html">Стеков кадър</a>
+                <a href="examples.html">Генерирани инструкции</a>
+                <a href="tasks.html">Задачи</a>
+                <a href="quiz.html">Самопроверка</a>
+            </nav>
+            <main>
+                <span class="tag">Лабораторно 14</span>
+                <h1>Виртуална машина</h1>
+                <p class="lead">Абстрактна изчислителна машина със собствен набор инструкции.</p>
+                <p>Компилаторът генерира инструкции, а интерпретаторът на виртуалната машина ги изпълнява. Машината е независима от входния програмен език.</p>
+                <figure>
+                    <div aria-label="Организация на виртуалната машина STUDENT" class="tablewrap vm-diagram" role="region" tabindex="0">
+                        <svg aria-labelledby="vm-title vm-description" height="550" role="img" viewBox="0 0 620 550" width="620" xmlns="http://www.w3.org/2000/svg">
+                            <title id="vm-title">Организация на виртуалната машина STUDENT</title>
+                            <desc id="vm-description">Пример от функцията sum преди събирането. Програмният брояч PC е 6 и сочи инструкцията IADD на адрес 6. Операндният стек съдържа 10 и 5. Отделно са показани стекът от кадри, масивът за глобални променливи и динамичната памет Heap.</desc>
+                            <defs>
+                                <marker id="vm-arrow" markerHeight="9" markerUnits="userSpaceOnUse" markerWidth="10" orient="auto" refX="9" refY="4.5">
+                                    <path d="M1 1 L9 4.5 L1 8" fill="none" stroke="var(--green)" stroke-width="2"/>
+                                </marker>
+                            </defs>
+                            <rect class="vm-outline" height="530" rx="8" width="600" x="10" y="10"/>
+                            <text class="vm-heading" text-anchor="middle" x="310" y="39">Виртуална машина STUDENT</text>
+                            <rect class="vm-panel" height="230" rx="4" width="300" x="25" y="60"/>
+                            <text class="vm-heading" text-anchor="middle" x="175" y="89">Масив от инструкции</text>
+                            <g class="vm-code">
+                                <text x="45" y="127">2: ILOAD 0</text>
+                                <text x="45" y="167">4: ILOAD 1</text>
+                                <rect class="vm-current" height="35" rx="3" width="270" x="40" y="180"/>
+                                <text class="vm-active-text" x="45" y="204">6: IADD</text>
+                                <text x="45" y="247">7: IRETURN</text>
+                            </g>
+                            <rect class="vm-panel" height="95" rx="4" width="190" x="405" y="110"/>
+                            <text class="vm-heading" text-anchor="middle" x="500" y="139">PC = 6</text>
+                            <text text-anchor="middle" x="500" y="167">Програмен брояч</text>
+                            <path d="M405 157 H365 V198 H310" fill="none" marker-end="url(#vm-arrow)" stroke="var(--green)" stroke-width="2"/>
+                            <text text-anchor="middle" x="490" y="242">Следваща инструкция</text>
+                            <rect class="vm-panel" height="95" rx="4" width="270" x="25" y="315"/>
+                            <text class="vm-heading" text-anchor="middle" x="160" y="344">Операнден стек</text>
+                            <text class="vm-code" text-anchor="middle" x="160" y="375">… | 10 | 5 ← връх</text>
+                            <rect class="vm-panel" height="95" rx="4" width="270" x="325" y="315"/>
+                            <text class="vm-heading" text-anchor="middle" x="460" y="344">Стек от кадри</text>
+                            <text text-anchor="middle" x="460" y="371">sum: локални 0 = 10, 1 = 5</text>
+                            <text text-anchor="middle" x="460" y="395">Адрес за връщане: 18</text>
+                            <rect class="vm-panel" height="90" rx="4" width="270" x="25" y="435"/>
+                            <text class="vm-heading" text-anchor="middle" x="160" y="464">Глобални променливи</text>
+                            <text text-anchor="middle" x="160" y="493">Отделен масив от стойности</text>
+                            <rect class="vm-panel" height="90" rx="4" width="270" x="325" y="435"/>
+                            <text class="vm-heading" text-anchor="middle" x="460" y="464">Динамична памет (Heap)</text>
+                            <text text-anchor="middle" x="460" y="493">Динамично създадени масиви</text>
+                        </svg>
+                    </div>
+                    <figcaption>Пример от <code>sum(10, 5)</code> преди <code>IADD</code>: PC сочи адреса на следващата инструкция. На тесен екран схемата се превърта хоризонтално.</figcaption>
+                </figure>
+                <h2>Основни структури</h2>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Структура</th>
+                                <th scope="col">Предназначение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Програмен брояч</td>
+                                <td>Определя следващата инструкция за изпълнение.</td>
+                            </tr>
+                            <tr>
+                                <td>Масив от инструкции</td>
+                                <td>Кодове на инструкциите и операндите, представени с цели числа.</td>
+                            </tr>
+                            <tr>
+                                <td>Операнден стек</td>
+                                <td>Стойности за изчисленията и предаване на аргументи.</td>
+                            </tr>
+                            <tr>
+                                <td>Стек от кадри</td>
+                                <td>Контекстът на извикванията: адрес за връщане и локални променливи.</td>
+                            </tr>
+                            <tr>
+                                <td>Глобални променливи</td>
+                                <td>Отделен масив за стойностите на глобалните променливи.</td>
+                            </tr>
+                            <tr>
+                                <td>Динамична памет (heap)</td>
+                                <td>Динамично създадени масиви; организирана като масив от масиви.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h2>Как се чете листингът?</h2>
+                <pre><code>10: ICONST 10
+12: ICONST 5
+14: ICONST 2
+16: CALL 2</code></pre>
+                <p>Вляво е относителният адрес в масива с код, след него — мнемоничното име и евентуален операнд. <code>ICONST 10</code> заема две клетки: код и константа. Инструкция без операнд, например <code>IADD</code>, заема една клетка.</p>
+                <h2>Защо виртуална машина?</h2>
+                <p>Един набор инструкции може да обслужва различни входни езици. За друга платформа е нужна съответна реализация на интерпретатора. Интерпретацията добавя разход при изпълнение.</p>
+                <div class="pager">
+                    <a class="btn secondary" href="index.html">← Назад</a>
+                    <a class="btn" href="frames.html">Напред →</a>
+                </div>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+    </body>
+</html>
