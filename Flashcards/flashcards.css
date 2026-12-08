@@ -1,0 +1,63 @@
+.set-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+#card-set {
+    width: 100%;
+}
+#study h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+.flashcard {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    padding: 24px;
+    border: 2px solid var(--green);
+    background: white;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+.flashcard:hover {
+    background: #f7faf8;
+}
+.flashcard[aria-expanded="true"] {
+    background: var(--blue);
+}
+.flashcard:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
+}
+.card-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #06764e;
+}
+.card-text {
+    display: block;
+    white-space: pre-wrap;
+}
+#question {
+    font-size: 21px;
+    font-weight: 700;
+}
+#answer-panel:not([hidden]) {
+    display: block;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #aab2b5;
+}
+#card-hint, #progress {
+    font-size: 14px;
+}
+@media (max-width: 650px) {
+    .flashcard {
+        padding: 18px;
+    }
+}

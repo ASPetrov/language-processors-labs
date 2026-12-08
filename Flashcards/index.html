@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Флашкарти — Езикови процесори</title>
+        <link href="../shared/style.css" rel="stylesheet"/>
+        <link href="flashcards.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                ЕП
+                <small>Флашкарти</small>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Съдържание">
+                <h3>Съдържание</h3>
+                <a aria-current="page" class="active" href="index.html">Флашкарти</a>
+            </nav>
+            <main>
+                <span class="tag">Езикови процесори</span>
+                <h1>Флашкарти</h1>
+                <p class="lead">Избери комплект и провери какво помниш. Натисни картата, за да покажеш или скриеш отговора.</p>
+                <p aria-live="polite" id="status">Зареждане на картите…</p>
+                <div hidden id="study">
+                    <label class="set-label" for="card-set">Комплект</label>
+                    <select id="card-set"></select>
+                    <section aria-label="Учене с флашкарти" class="example">
+                        <h2 id="set-title"></h2>
+                        <p aria-atomic="true" aria-live="polite" id="progress"></p>
+                        <button aria-describedby="card-hint" aria-expanded="false" class="flashcard" id="flashcard" type="button">
+                            <span class="card-label">Въпрос</span>
+                            <span class="card-text" id="question"></span>
+                            <span hidden id="answer-panel">
+                                <span class="card-label">Отговор</span>
+                                <span class="card-text" id="answer"></span>
+                            </span>
+                        </button>
+                        <p id="card-hint">Натисни картата, за да покажеш отговора.</p>
+                        <div class="actions">
+                            <button class="btn secondary" id="previous" type="button">← Предходна</button>
+                            <button class="btn" id="next" type="button">Следваща →</button>
+                        </div>
+                    </section>
+                </div>
+                <noscript><p class="note">За интерактивните карти включи JavaScript.</p></noscript>
+            </main>
+        </div>
+        <script src="../shared/script.js"></script>
+        <script src="cards-data.js"></script>
+        <script src="flashcards.js"></script>
+    </body>
+</html>
